@@ -1,8 +1,7 @@
 ---
 date: 2026-11-27
 categories: [leetcode]
-title: 每日一题
-subtitle: Largest Rectangle in Historgram
+title: Largest Rectangle in Historgram
 published: true
 layout: post
 author: 陈家辉

@@ -26,6 +26,10 @@ github_username: Chenjiahui0
 highlighter: rouge
 permalink: "/:year/:month/:day/:title/"
 paginate: 10
+collections:
+  leetcode:
+    output: true
+    permalink: "/:year/:month/:day/:title/"
 exclude:
   [
     "less",

@@ -175,9 +175,29 @@
 
         // appending
         a.each(function () {
-            n = $(this).prop('tagName').toLowerCase();
-            i = "#" + $(this).prop('id');
-            t = $(this).text();
+            var $heading = $(this);
+            n = $heading.prop('tagName').toLowerCase();
+
+            // Raw HTML posts have no kramdown-generated header ids; assign one
+            // so the catalog link and onePageNav both have a real target.
+            var id = $heading.attr('id');
+            if (!id) {
+                var base = $heading.text().trim()
+                    .replace(/\s+/g, '-')
+                    .replace(/[^\w\u4e00-\u9fff-]/g, '')
+                    .replace(/-+/g, '-')
+                    .replace(/^-|-$/g, '')
+                    .toLowerCase() || n;
+                id = base;
+                var suffix = 1;
+                while (document.getElementById(id)) {
+                    id = base + '-' + suffix++;
+                }
+                $heading.attr('id', id);
+            }
+
+            i = "#" + id;
+            t = $heading.text();
             c = $('<a href="' + i + '" rel="nofollow">' + t + '</a>');
             l = $('<li class="' + n + '_nav"></li>').append(c);
             $(selector).append(l);

@@ -55,8 +55,34 @@ tags:
 **Approach**
 
 1. Iterate through the given array, keeping track of the farthest  index reachable so far - call it maxReach.At each index i, maxReach = max(maxReach, i+nums[i]).
-2. If max is larger or equal than the current index, update the max with the largest value seen.
-3. Then return max is larger or equal then the length of nums-1.
+2. Before updating,if `i>maxReach`,the current index is unreachable -- return false.
+3. if the loop finishes, every index was reachable,so return `true`.
+
+**Spoken**
+
+"**To solve this problem**, I'm gonna use **a** greedy approach. Instead of checking every single jump, I wanna figure out the farthest I can reach at each step.
+
+I'll need a variable to keep track of the farthest index I can reach, and I'll iterate **through** the array.
+
+**Here is the key part**. As I go, I compare the current index with the farthest. If the current index is greater than the farthest, that means I can't reach it — so I return false. Otherwise, I update the farthest to see how far I can go.
+
+If we finish the iteration, that means we can reach every index — so return true.Since I only iterate through the array once, the time complexity is O of n,and the space complexity is O of 1.
 
 ## [45. Jump Game II](https://leetcode.com/problems/jump-game-ii/)
 
+**Approach**
+
+1. Maintain three variables: `index` (the farthest index reachable with the steps taken so far), `maxPosition` (the farthest index reachable after one more step), and `step` (the number of jumps taken).
+2. Iterate through the array, updating `maxPosition = max(maxPosition, i + nums[i])` at each index `i`. When `i` reaches `index`, the current step's reachable range is exhausted, so increment `step` and set `index = maxPosition`.
+3. Return `step`.
+4. Time complexity is **O(n)** (single pass) and space complexity is **O(1)**.
+
+**Spoken**
+
+**To solve this problem,** I'm gonna use a greedy approach.Instead of checking every single jump, I wanna figure out the farthest I can reach at each step.
+
+I'll need three variables. First, step to keep track of how many jumps I've made. Second, currentEnd to mark the boundary of my current jump. And third, farthest to track the next boundary.
+
+So I'll iterate through the array.As I go, I keep updating fathest to see how far I can get.**Here is the key part**:if my current index i hits the currentEnd, it means I've exhausted my current jump. I have to take another step.So I'll increase step and update currentEnd to farthest.
+
+Since I only iterate through the array once, the time complexity is O of n,and the space complexity is O of 1.

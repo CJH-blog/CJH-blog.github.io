@@ -35,6 +35,12 @@
                             <a href="{{ page.url | prepend: site.baseurl }}">{{ page.title }}</a>
                         </li>
                         {% endfor %}
+                        <li class="theme-toggle">
+                            <a href="javascript:void(0)" class="theme-toggle-link" role="button"
+                                aria-label="切换到夜间模式" title="切换到夜间模式">
+                                <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </a>
+                        </li>
                         <li class="search-icon">
                             <a href="javascript:void(0)">
                                 <i class="fa fa-search"></i>

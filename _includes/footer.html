@@ -379,3 +379,52 @@
         });
     }
 </script>
+
+<!-- Light / dark theme toggle -->
+<script>
+    (function () {
+        var root = document.documentElement;
+        var button = document.querySelector('.theme-toggle-link');
+        if (!button) return;
+        var icon = button.querySelector('i');
+        var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+        function savedTheme() {
+            try { return localStorage.getItem('kb-theme'); } catch (e) { return null; }
+        }
+
+        function syncButton() {
+            var dark = root.getAttribute('data-theme') === 'dark';
+            icon.className = 'fa ' + (dark ? 'fa-sun-o' : 'fa-moon-o');
+            var label = dark ? '切换到白天模式' : '切换到夜间模式';
+            button.setAttribute('aria-label', label);
+            button.setAttribute('title', label);
+        }
+
+        function applyTheme(theme, persist) {
+            root.setAttribute('data-theme', theme);
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#12151c' : '#000000');
+            if (persist) {
+                try { localStorage.setItem('kb-theme', theme); } catch (e) {}
+            }
+            syncButton();
+        }
+
+        button.addEventListener('click', function (e) {
+            e.preventDefault();
+            applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        });
+
+        function followSystem(e) {
+            if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light', false);
+        }
+        if (media && media.addEventListener) {
+            media.addEventListener('change', followSystem);
+        } else if (media && media.addListener) {
+            media.addListener(followSystem);
+        }
+
+        syncButton();
+    })();
+</script>

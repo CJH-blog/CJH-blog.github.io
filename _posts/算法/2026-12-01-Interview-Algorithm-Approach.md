@@ -1,5 +1,5 @@
 ---
-title: Interview Algorithm
+title: Interview Algorithm Approach
 layout: post
 author: 陈家辉
 tags:
@@ -8,9 +8,9 @@ tags:
   - Interview
 ---
 
-# Two pointers
+# 1. Two pointers
 
-**[167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)**
+## [167. Two Sum II - Input Array Is Sorted](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/)
 
 **Approach**
 
@@ -18,7 +18,9 @@ tags:
 2. Since there is exactly one solution and the array is already sorted, we can use the **two-pointer** technique.
 3. Place the left pointer at index 0 and the right pointer at the last index. Compare the sum of the two pointed values with the target: if the sum is greater than the target, move the right pointer one step to the left; if the sum is smaller than the target, move the left pointer one step to the right; if the sum equals the target, return the indices.
 
-[15. 3Sum](https://leetcode.com/problems/3sum/)
+
+
+## [15. 3Sum](https://leetcode.com/problems/3sum/)
 
 **Approach**
 
@@ -26,9 +28,9 @@ tags:
 2. First, sort the array. Then fix the outer pointer `i` at the current element, and place the two inner pointers — `left` at `i + 1` and `right` at the last index.
 3. Iterate `i` from index 0 to `length - 3`. For each `i`, adjust `left` and `right` inward so that the sum of the three values approaches the target (0). When the sum equals 0, record the triplet.
 
-# Sliding Window
+# 2. Sliding Window
 
-[3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
+## [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)****
 
 **Approach**
 
@@ -36,4 +38,25 @@ tags:
 2. Before that, we need to calculate the length. The current length is current index minus left boundary plus 1.
 3. We compare the current length with the maxmimum length so far and keep the larger one
 4. The time complexity is O of n and space complexity is O of 1.
+
+# 12.Greedy & Intervals
+
+## [121. Best Time to Buy and Sell Stock](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/)
+
+**Approach**
+
+1. Iterate through the given array, keeping track of the minimum price seen so far named minPrice. 
+2. At each step, calculate the profit as prices[i] -  minPrice. This represents selling today after having bought at the cheapest point before today.
+3. Update maxProfit with the largest value seen, and return it at the end.
+4. This runs in O of n time and O of 1 space.
+
+## [55. Jump Game](https://leetcode.com/problems/jump-game/)
+
+**Approach**
+
+1. Iterate through the given array, keeping track of the farthest  index reachable so far - call it maxReach.At each index i, maxReach = max(maxReach, i+nums[i]).
+2. If max is larger or equal than the current index, update the max with the largest value seen.
+3. Then return max is larger or equal then the length of nums-1.
+
+## [45. Jump Game II](https://leetcode.com/problems/jump-game-ii/)
 

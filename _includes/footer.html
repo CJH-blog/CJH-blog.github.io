@@ -394,10 +394,6 @@
         var icon = button.querySelector('i');
         var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
-        function savedTheme() {
-            try { return localStorage.getItem('kb-theme'); } catch (e) { return null; }
-        }
-
         function syncButton() {
             var dark = root.getAttribute('data-theme') === 'dark';
             icon.className = 'fa ' + (dark ? 'fa-sun-o' : 'fa-moon-o');
@@ -423,7 +419,8 @@
         });
 
         function followSystem(e) {
-            if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light', false);
+            try { localStorage.removeItem('kb-theme'); } catch (err) {}
+            applyTheme(e.matches ? 'dark' : 'light', false);
         }
         if (media && media.addEventListener) {
             media.addEventListener('change', followSystem);

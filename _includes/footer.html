@@ -96,11 +96,16 @@
 <!-- jquery.tagcloud.js -->
 <script>
     async('{{ "/js/jquery.tagcloud.js" | prepend: site.baseurl }}', function () {
-        $.fn.tagcloud.defaults = {
-            //size: {start: 1, end: 1, unit: 'em'},
-            color: { start: '#bbbbee', end: '#2f93b4' },
-        };
-        $('#tag_cloud a').tagcloud();
+        function paintTagCloud() {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            $.fn.tagcloud.defaults = {
+                //size: {start: 1, end: 1, unit: 'em'},
+                color: dark ? { start: '#2b3140', end: '#3c5f6b' } : { start: '#bbbbee', end: '#2f93b4' },
+            };
+            $('#tag_cloud a').tagcloud();
+        }
+        paintTagCloud();
+        document.addEventListener('themechange', paintTagCloud);
     })
 </script>
 <script src='{{ "/js/archive.js " | prepend: site.baseurl }}'></script>
@@ -408,6 +413,7 @@
             if (persist) {
                 try { localStorage.setItem('kb-theme', theme); } catch (e) {}
             }
+            document.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
             syncButton();
         }
 

@@ -528,3 +528,70 @@ html[data-theme="dark"] .bot-agent-article figcaption,
 html[data-theme="dark"] .bot-agent-article .architecture-hint {
   color: var(--kb-muted);
 }
+
+/* Archive tag cloud: the plugin writes inline backgrounds, so keep the
+   selected/hover states dark too. */
+html[data-theme="dark"] #tag_cloud a,
+html[data-theme="dark"] #tag_cloud .tag {
+  color: var(--kb-text);
+}
+html[data-theme="dark"] #tag_cloud a.focus,
+html[data-theme="dark"] #tag_cloud .tag.focus,
+html[data-theme="dark"] #tag_cloud a.tag-button--all:hover,
+html[data-theme="dark"] #tag_cloud .tag.tag-button--all:hover,
+html[data-theme="dark"] #tag_cloud a.tag-button--all:active,
+html[data-theme="dark"] #tag_cloud .tag.tag-button--all:active,
+html[data-theme="dark"] #tag_cloud a.tag-button--all.focus,
+html[data-theme="dark"] #tag_cloud .tag.tag-button--all.focus {
+  background-color: #3c5f6b !important;
+  color: #e6edf3 !important;
+}
+
+/* About page cards */
+html[data-theme="dark"] .post-container .about-body {
+  --about-accent: #8fb8b4;
+  --about-accent-light: #263132;
+  --about-ink: #c8cbd2;
+  --about-muted: #969aa5;
+  --about-line: #32343c;
+}
+html[data-theme="dark"] .post-container .about-body .about-intro {
+  border-color: #32343c;
+  background: linear-gradient(135deg, #1e2026, #22252b);
+  box-shadow: none;
+}
+html[data-theme="dark"] .post-container .about-body .about-intro::before {
+  background: linear-gradient(180deg, #4e7b78, #66a0a0);
+}
+html[data-theme="dark"] .post-container .about-body .about-role {
+  border-color: #32343c;
+  background: #1e2026;
+  box-shadow: none;
+}
+html[data-theme="dark"] .post-container .about-body .about-role:hover {
+  border-color: #4a5563;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+html[data-theme="dark"] .post-container .about-body .about-role::before {
+  background: #1e2026;
+  box-shadow: 0 0 0 4px #263132;
+}
+html[data-theme="dark"] .post-container .about-body .about-tag {
+  border-color: #32343c;
+  background: #25272e;
+  color: var(--kb-link-hover);
+}
+html[data-theme="dark"] .post-container .about-body .about-tag:hover {
+  background: #2d3038;
+  box-shadow: none;
+}
+html[data-theme="dark"] .post-container .about-body .about-contact {
+  border-color: #3d4b52;
+  background: linear-gradient(135deg, #20262a, #22252b);
+  color: var(--kb-text);
+}
+html[data-theme="dark"] select.sel-lang {
+  background: var(--kb-surface) !important;
+  color: var(--kb-link) !important;
+  border-color: var(--kb-border) !important;
+}

@@ -7,6 +7,26 @@ tags:
   - LeetCode
   - Interview
 ---
+# 0 Template
+
+The input is xxx. The goal is xxx.( find from the description)
+
+I will use xxx here, and the main idea is
+
+First I initialize the result list, then in the dfs function I add the current number to the path。
+
+This runs in O of N time and O of N space。
+
+
+
+| replacement | name                                                         |
+| ----------- | ------------------------------------------------------------ |
+| Input       | Array, 2D Array                                              |
+| Algorithem  | Two pointers,Sliding window,Binary Search, HashMap, Stack, Backtrack, DP, Greedy |
+|             |                                                              |
+|             |                                                              |
+
+
 
 # 1. Two pointers
 
@@ -30,7 +50,7 @@ tags:
 
 # 2. Sliding Window
 
-## [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)****
+## [3. Longest Substring Without Repeating Characters](https://leetcode.com/problems/longest-substring-without-repeating-characters/)
 
 **Approach**
 
@@ -38,6 +58,118 @@ tags:
 2. Before that, we need to calculate the length. The current length is current index minus left boundary plus 1.
 3. We compare the current length with the maxmimum length so far and keep the larger one
 4. The time complexity is O of n and space complexity is O of 1.
+
+
+
+# 9. Backtracking
+
+## [78. Subsets](https://leetcode.com/problems/subsets/)
+
+**spoken**
+
+This input is a array. The goal is to return all possible subsets.
+
+I will use backtracking to solve this problem. First I will create a variable res to store possible subsets.
+
+And then I need a backtracking function to recursively find the subsets.
+
+In this funtion, I will transfet three input, index, nums and list. I need to compare index with the length of nums. If the length equals index, I will record this subsets. Otherwise, I will put this num into our list and call the backtracking. And I will also not put this num into our list and call the backtracking.
+
+This runs big O of N times 2 to the N time and big O of N space.
+
+## [79. Word Search](https://leetcode.com/problems/word-search/)
+
+**spoken**
+
+The input is a 2D board of characters and a target word. The goal is to **determine** whether the word exists in the board.
+
+I'll use **DFS with backtracking** to solve this. First, I iterate through every cell on the board. If I find a cell that matches the **first character** of the word, I call the DFS function to search for the remaining characters starting from that position.
+
+Inside the DFS function, the **base case** is: if the index reaches the length of the word, it means we've successfully matched all characters, so I return true.
+
+Then, I check if the current cell is within bounds and matches the current character of the word. If it matches, I proceed; otherwise, I return false.
+
+## [51. N-Queens](https://leetcode.com/problems/n-queens/)
+
+**Spoken**
+
+This input is n, which represents the size of the board. The goal is to return all distinct solutions to the queens puzzle.
+
+I'll use dfs and backtracking to solve this. First I need a List to store the results. And then I define a dfs function that place one queen per row. For each row, I try every colum, and recursively call dfs to place the queen in the next row. If row equals n, I've placed all queens in the board, so I record this solution.
+
+The key point is how to judge the cell is legal to place the queen. I use three sets to track the occupied columns and diagonals, which lets me validate a position in O of 1 time.
+
+This runs O(n^2) time and O(1) space.
+
+# 10. Graph
+
+## [200. Number of Islands](https://leetcode.com/problems/number-of-islands/)
+
+**Spoken**
+
+The input is a 2D grid and the goal is to find the number of islands.
+
+I'll use dfs to solve this problem.
+
+First, we should use a loop to iterate through the grid. if we find a cell is 1, I increment the island counter.
+
+Inside the dfs function, I first handle the base cases. If the current indices are out of bounds, or if the cell is 0, I simply return. Otherwise I will mark this cell visited by setting this cell to 0 and recursively call the dfs function for its four adjacent neighbors,
+
+This runs O(m*n) time and O(m*n) space.
+
+## [133. Clone Graph](https://leetcode.com/problems/clone-graph/)
+
+**Spoken**
+
+This input is a node and the goal is to clone the graph.
+
+I'll use DFS to solve this problem. In this case, I need to create a map as visited marker.
+
+Inside the recursive function, if the node is null or the node is visited, I will return imediately.Otherwise I will clone a new node, ant put it into the marker map. And then I need to iterate through the neighbors.
+
+This run O of V+E time and O of V+E space.
+
+# 11.Dynamic Programming
+
+## [70. Climbing Stairs](https://leetcode.com/problems/climbing-stairs/)
+
+**Spoken**
+
+This is a classic dp problem.Let dp[n] be the number of ways to reach the nth step.For the base cases, dp[1] equals 1,dp[2] equals 2.
+
+No to reach step n, we can either come from step n minus 1 or step minus 2.So the recurrence is dp[n]=dp[n-1]+dp[n-2], which is basically Fibonacci.
+
+I can fill the array bottom-up in a single loop, which gives O(n) time and O(n) space.And since each state only depends on the previous two,I can optimize the space down to O(1) space by keeping just two variables.
+
+## [198. House Robber](https://leetcode.com/problems/house-robber/)
+
+**Spoken**
+
+To solve this problem,I'm gonna use dp approach.
+
+Let dp[n] be the maximum amount of money we can rob considering only the first n houses.
+
+At each house, the thief has two choices: either rob this house, which means he cannot rob the previous one,so the total amount is dp[n-2]+dp[n]; or skip this house, which keeps the previous maximum dp[n-1].So the recurrence is dp[n]=Math.max(dp[n-1], dp[n-2]+nums[n]).
+
+The base cases are dp[0]=nums[0] and dp[1]=max(nums[0],nums[1]).
+
+We fill the array bottom-up, which is O of n time.Since each state only depends on the previous two, we can keep just two variables and drop the space to O(1).
+
+## [322. Coin Change](https://leetcode.com/problems/coin-change/)
+
+**Spoken**
+
+The input is coins array and an amout. The array reresents coins of different denominations and amount is the total amout of money.
+
+I should find the fewest number of coins that I need to make up that amount. I wll use dp to solve this problem.
+
+First I'll create an array called minCoins, where minCoins[a] represents the fewest number of coins needed to make up the amout a.  I'll initialize minCoins[0] to 0, since it takes zero count to make up, and set others to amount+1, which acts as a sentinel value meaning not yet reachable.
+
+And then I'll use a nested loop . The outer loop iterates over every amount from 1 to amount, and the inner loop iterates over each coin. For each coin, if the coin doesn't exceed the amout, I update the state with this transtion: minCoins[a] = min(minCoins[a], minCoins[a-coin]+1) - meaning the fewest coins for amout a is the best of either not using this coin, or using it plus the result for a-coin.
+
+Finnaly, if minCoins[amout] is still amount+1, it means the amount is unreachable, so I return -1.Otherwise, I return minCoins[amount].
+
+It run O(amount*coins) time, and O(amount) space.
 
 # 12.Greedy & Intervals
 
@@ -60,7 +192,7 @@ tags:
 
 **Spoken**
 
-"**To solve this problem**, I'm gonna use **a** greedy approach. Instead of checking every single jump, I wanna figure out the farthest I can reach at each step.
+**To solve this problem**, I'm gonna use **a** greedy approach. Instead of checking every single jump, I wanna figure out the farthest I can reach at each step.
 
 I'll need a variable to keep track of the farthest index I can reach, and I'll iterate **through** the array.
 

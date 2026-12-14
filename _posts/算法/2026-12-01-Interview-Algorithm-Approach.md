@@ -85,9 +85,13 @@ The input is a 2D board of characters and a target word. The goal is to **determ
 
 I'll use **DFS with backtracking** to solve this. First, I iterate through every cell on the board. If I find a cell that matches the **first character** of the word, I call the DFS function to search for the remaining characters starting from that position.
 
-Inside the DFS function, the **base case** is: if the index reaches the length of the word, it means we've successfully matched all characters, so I return true.
+Inside the DFS, I first check the boundaries and if the current cell matches the target character. If not, return false.
 
-Then, I check if the current cell is within bounds and matches the current character of the word. If it matches, I proceed; otherwise, I return false.
+If it matches, I temporarily mark this cell as visited to prevent cycles. Then I recursively call DFS for the four neighbors.
+
+If any of directions return true, I propagate the result up. If none work, I restore the cell and return false.
+
+This runs $O(m*n*3^L)$ time and O(L) space.
 
 ## [51. N-Queens](https://leetcode.com/problems/n-queens/)
 

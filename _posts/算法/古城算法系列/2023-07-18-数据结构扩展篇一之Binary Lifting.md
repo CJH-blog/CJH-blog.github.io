@@ -62,7 +62,7 @@ Findkthancestor():
   return currentNode
 ```
 
-### [树节点的第 K 个祖先](https://leetcode.cn/problems/kth-ancestor-of-a-tree-node/)
+### [树节点的第 K 个祖先](https://leetcode.com/problems/kth-ancestor-of-a-tree-node/)
 
 ![image-20230718113051980](https://cdn.jsdelivr.net/gh/CJH876492153/picture@main/image-20230718113051980.png)
 
